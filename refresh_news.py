@@ -12,6 +12,7 @@ import html
 import json
 import os
 import re
+import time
 import xml.etree.ElementTree as ET
 
 # Tourism news comes from turizmlog.com (see fetch_turizmlog); it has no RSS feed.
@@ -34,6 +35,7 @@ def clean(s):
 
 TURIZMLOG = "https://www.turizmlog.com"
 TURIZMLOG_MAX = 40
+TURIZMLOG_BUDGET_SECONDS = 120  # total time for article pages, so the job stays well under its limit
 # Headlines mentioning these go to the "Dünya" view; the rest to "Türkiye".
 WORLD_WORDS = ("dünya", "küresel", "avrupa", "abd", "amerika", "almanya", "ingiltere", "rusya", "çin", "japonya",
                "fransa", "paris", "italya", "ispanya", "yunanistan", "dubai", "birleşik arap", "suudi", "mısır",
@@ -54,13 +56,33 @@ def _meta(page, prop):
             return clean(html.unescape(m.group(1)))
     return ""
 
+def _has_word(text, words):
+    # Match at word start: "çin" must not match "için". Short names (abd, çin) must also end
+    # the word or be followed by an apostrophe suffix ("ABD'li"), so "Abdullah" does not match.
+    def found(w):
+        end = r"(?:['’]\w*)?(?!\w)" if len(w) <= 4 else ""
+        return re.search(rf"(?<!\w){re.escape(w)}{end}", text)
+    return any(found(w) for w in words)
+
 def turizmlog_scope(title):
     t = title.casefold()
-    if any(w in t for w in TR_WORDS):
+    if _has_word(t, TR_WORDS):
         return "turkey"
-    if any(w in t for w in WORLD_WORDS):
+    if _has_word(t, WORLD_WORDS):
         return "global"
     return "turkey"
+
+def parse_stamp(stamp):
+    """Parse an ISO time; keep an explicit Z/offset, trim extra fraction digits (.0000000)."""
+    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?)(\.\d+)?(Z|[+-]\d{2}:?\d{2})?", stamp.strip())
+    if not m:
+        raise ValueError(stamp)
+    base, frac, tz = m.groups()
+    frac = (frac or "")[:7]  # '.' + up to 6 digits
+    tz = "+00:00" if tz == "Z" else (tz or "")
+    if tz and ":" not in tz:
+        tz = tz[:3] + ":" + tz[3:]
+    return datetime.fromisoformat(base + frac + tz)
 
 def fetch_turizmlog(now, first_day, istanbul):
     """Read recent tourism articles from turizmlog.com. Never fails the whole run."""
@@ -74,10 +96,15 @@ def fetch_turizmlog(now, first_day, istanbul):
         if m.group(1) not in paths:
             paths.append(m.group(1))
     out = []
+    deadline = time.monotonic() + TURIZMLOG_BUDGET_SECONDS
     for path in paths[:TURIZMLOG_MAX]:
+        remaining = deadline - time.monotonic()
+        if remaining <= 1:
+            print("turizmlog.com: time budget used up, keeping what was read so far")
+            break
         url = TURIZMLOG + path
         try:
-            page = _get(url)
+            page = _get(url, timeout=min(10, remaining))
         except Exception as e:
             print(f"Skipped {url}: {e}")
             continue
@@ -89,7 +116,7 @@ def fetch_turizmlog(now, first_day, istanbul):
         if not title or not stamp:
             continue
         try:
-            published = datetime.fromisoformat(stamp[:19])
+            published = parse_stamp(stamp)
         except ValueError:
             continue
         if published.tzinfo is None:
