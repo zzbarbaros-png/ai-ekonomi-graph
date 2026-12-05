@@ -56,11 +56,16 @@ def _meta(page, prop):
             return clean(html.unescape(m.group(1)))
     return ""
 
+STRICT_END = {
+    "abd": r"(?:['’]\w*)?(?!\w)",               # ABD, ABD'li — not Abdullah
+    "çin": r"(?:['’]\w*|li|lı|liler|lıler)?(?!\w)",  # Çin, Çin'e, Çinli — not çini, çinko
+}
+
 def _has_word(text, words):
-    # Match at word start: "çin" must not match "için". Short names (abd, çin) must also end
-    # the word or be followed by an apostrophe suffix ("ABD'li"), so "Abdullah" does not match.
+    # Match at word start, so "çin" never matches "için" and suffixes like "Türklerin",
+    # "Almanya'da" still match. A few short names that start other words need a stricter end.
     def found(w):
-        end = r"(?:['’]\w*)?(?!\w)" if len(w) <= 4 else ""
+        end = STRICT_END.get(w, "")
         return re.search(rf"(?<!\w){re.escape(w)}{end}", text)
     return any(found(w) for w in words)
 
