@@ -4,7 +4,7 @@ Ekonomi, yapay zekâ ve turizm haberlerini Dünya/Türkiye kapsamıyla, tamamen 
 
 ## Akış ve güvenli yapılandırma
 
-- Aday başlıklar Google News RSS’in Türkçe sürümünden alınır (dünya haberleri de Türkçe kaynaklardan gelir); içerik ve yayın zamanı haber kaynağında kalır, her kart kaynağa bağlanır.
+- Aday başlıklar Google News RSS’in Türkçe sürümünden alınır (dünya haberleri de Türkçe kaynaklardan gelir). Turizm haberleri doğrudan turizmlog.com ana sayfasındaki haberlerden okunur; içerik ve yayın zamanı haber kaynağında kalır, her kart kaynağa bağlanır.
 - `TYPESAFE_API_KEY` secret'ı varsa TypeSafe Jev her adayı değerlendirir; yalnızca `noul` olasılığı en az `0.70` olanlar `news.json` içine yazılır.
 - Secret yoksa basit bir anahtar sözcük filtresi kullanılır (reklam/sponsorlu başlıklar elenir). Böylece site anahtar olmadan da haber gösterir; sayfada seçim yöntemi yazar.
 - TypeSafe API anahtarı yalnızca GitHub Actions’ın `TYPESAFE_API_KEY` repository secret’ında tutulmalıdır. Anahtarı HTML’e, JSON’a, commit’e veya bu README’ye koymayın.

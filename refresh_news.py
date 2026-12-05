@@ -8,19 +8,20 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import quote_plus, urlparse
 from urllib.request import Request, urlopen
+import html
 import json
 import os
+import re
 import xml.etree.ElementTree as ET
 
+# Tourism news comes from turizmlog.com (see fetch_turizmlog); it has no RSS feed.
 # All feeds use the Turkish Google News edition so every headline is in Turkish.
 # "global" = world news reported in Turkish; "turkey" = news about Türkiye.
 FEEDS = [
-    ("global", "Yapay zekâ", 'küresel yapay zeka veri merkezi çip yatırım -Türkiye'),
-    ("global", "Ekonomi", 'dünya ekonomisi küresel piyasalar Fed ECB enflasyon -Türkiye'),
-    ("global", "Turizm", 'dünya turizmi küresel turizm havayolu otel turist -Türkiye'),
+    ("global", "Yapay zekâ", 'yapay zeka (ABD OR Çin OR Avrupa OR küresel OR Nvidia OR OpenAI OR Google) -Türkiye'),
+    ("global", "Ekonomi", '(Fed OR ECB OR "küresel piyasalar" OR "dünya ekonomisi" OR "ABD ekonomisi" OR "Avrupa ekonomisi" OR petrol fiyatları) -Türkiye'),
     ("turkey", "Yapay zekâ", 'Türkiye yapay zeka veri merkezi çip teknoloji'),
     ("turkey", "Ekonomi", 'Türkiye ekonomi piyasa enerji yatırım şirketler'),
-    ("turkey", "Turizm", 'Türkiye turizm turist otel turizm geliri'),
 ]
 LOCALE = ("tr", "TR", "TR:tr")
 PER_CATEGORY_DAY = 2  # per scope, local day and category -> up to 6 per day
@@ -30,6 +31,83 @@ MODEL = "jev-latest"
 
 def clean(s):
     return " ".join((s or "").split())
+
+TURIZMLOG = "https://www.turizmlog.com"
+TURIZMLOG_MAX = 40
+# Headlines mentioning these go to the "Dünya" view; the rest to "Türkiye".
+WORLD_WORDS = ("dünya", "küresel", "avrupa", "abd", "amerika", "almanya", "ingiltere", "rusya", "çin", "japonya",
+               "fransa", "paris", "italya", "ispanya", "yunanistan", "dubai", "birleşik arap", "suudi", "mısır",
+               "londra", "new york", "uluslararası", "unwto", "iata")
+TR_WORDS = ("türkiye", "türk", "antalya", "istanbul", "izmir", "bodrum", "muğla", "kapadokya", "ankara", "tursab",
+            "türsab", "tüketim", "tga", "kültür ve turizm bakan")
+
+def _get(url, timeout=20):
+    req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; AkisNews/1.0; public news reader)"})
+    with urlopen(req, timeout=timeout) as response:
+        return response.read().decode("utf-8", "replace")
+
+def _meta(page, prop):
+    for pattern in (rf'<meta[^>]+(?:property|name)=["\']{re.escape(prop)}["\'][^>]*content=["\']([^"\']*)',
+                    rf'<meta[^>]+content=["\']([^"\']*)["\'][^>]*(?:property|name)=["\']{re.escape(prop)}["\']'):
+        m = re.search(pattern, page, re.I)
+        if m:
+            return clean(html.unescape(m.group(1)))
+    return ""
+
+def turizmlog_scope(title):
+    t = title.casefold()
+    if any(w in t for w in TR_WORDS):
+        return "turkey"
+    if any(w in t for w in WORLD_WORDS):
+        return "global"
+    return "turkey"
+
+def fetch_turizmlog(now, first_day, istanbul):
+    """Read recent tourism articles from turizmlog.com. Never fails the whole run."""
+    try:
+        home = _get(TURIZMLOG + "/")
+    except Exception as e:  # network/site problem: keep the other news
+        print(f"turizmlog.com could not be read: {e}")
+        return []
+    paths = []
+    for m in re.finditer(r'href=["\'](?:https?://(?:www\.)?turizmlog\.com)?(/haber/[a-z0-9-]+)["\']', home, re.I):
+        if m.group(1) not in paths:
+            paths.append(m.group(1))
+    out = []
+    for path in paths[:TURIZMLOG_MAX]:
+        url = TURIZMLOG + path
+        try:
+            page = _get(url)
+        except Exception as e:
+            print(f"Skipped {url}: {e}")
+            continue
+        title = _meta(page, "og:title")
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.I | re.S)
+        if h1:
+            title = clean(html.unescape(re.sub(r"<[^>]+>", " ", h1.group(1)))) or title
+        stamp = _meta(page, "article:published_time")
+        if not title or not stamp:
+            continue
+        try:
+            published = datetime.fromisoformat(stamp[:19])
+        except ValueError:
+            continue
+        if published.tzinfo is None:
+            published = published.replace(tzinfo=istanbul)  # site shows Istanbul time
+        published = published.astimezone(timezone.utc)
+        local_day = published.astimezone(istanbul).date()
+        if local_day < first_day or published > now + timedelta(minutes=10):
+            continue
+        out.append({
+            "title": title,
+            "url": url,
+            "source": "Turizmlog",
+            "published_at": published.isoformat().replace("+00:00", "Z"),
+            "scope": turizmlog_scope(title),
+            "categories": ["Turizm"],
+        })
+    print(f"turizmlog.com: {len(out)} recent articles")
+    return out
 
 def fetch_candidates(now):
     istanbul = timezone(timedelta(hours=3))
@@ -74,6 +152,8 @@ def fetch_candidates(now):
             })
             if category not in article["categories"]:
                 article["categories"].append(category)
+    for a in fetch_turizmlog(now, first_day, istanbul):
+        items.setdefault((a["scope"], a["title"].casefold()), a)
     # Keep the newest PER_CATEGORY_DAY candidates per scope, local day and category,
     # so tourism is not crowded out by economy headlines.
     articles = sorted(items.values(), key=lambda x: x["published_at"], reverse=True)
