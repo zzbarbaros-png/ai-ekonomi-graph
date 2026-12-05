@@ -1,6 +1,9 @@
 name: Refresh and select news
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['refresh_news.py']
   schedule:
     - cron: '17 */6 * * *'
 permissions:

@@ -12,12 +12,19 @@ import json
 import os
 import xml.etree.ElementTree as ET
 
+# All feeds use the Turkish Google News edition so every headline is in Turkish.
+# "global" = world news reported in Turkish; "turkey" = news about Türkiye.
 FEEDS = [
-    ("global", "AI", 'artificial intelligence AI data center chips investment'),
-    ("global", "Ekonomi", 'economy markets energy investment inflation business'),
-    ("turkey", "AI", 'Türkiye yapay zeka veri merkezi çip teknoloji'),
+    ("global", "Yapay zekâ", 'küresel yapay zeka veri merkezi çip yatırım -Türkiye'),
+    ("global", "Ekonomi", 'dünya ekonomisi küresel piyasalar Fed ECB enflasyon -Türkiye'),
+    ("global", "Turizm", 'dünya turizmi küresel turizm havayolu otel turist -Türkiye'),
+    ("turkey", "Yapay zekâ", 'Türkiye yapay zeka veri merkezi çip teknoloji'),
     ("turkey", "Ekonomi", 'Türkiye ekonomi piyasa enerji yatırım şirketler'),
+    ("turkey", "Turizm", 'Türkiye turizm turist otel turizm geliri'),
 ]
+LOCALE = ("tr", "TR", "TR:tr")
+PER_CATEGORY_DAY = 2  # per scope, local day and category -> up to 6 per day
+
 API_URL = "https://api.typesafe.ai/v1/systemone"
 MODEL = "jev-latest"
 
@@ -30,7 +37,7 @@ def fetch_candidates(now):
     first_day = local_today - timedelta(days=6)
     items = {}
     for scope, category, query in FEEDS:
-        locale = ("tr-TR", "TR", "TR:tr") if scope == "turkey" else ("en-US", "US", "US:en")
+        locale = LOCALE
         q = quote_plus(f"{query} when:7d")
         url = f"https://news.google.com/rss/search?q={q}&hl={locale[0]}&gl={locale[1]}&ceid={locale[2]}"
         req = Request(url, headers={"User-Agent": "AkisNews/1.0 (public RSS reader)"})
@@ -56,7 +63,7 @@ def fetch_candidates(now):
             local_day = published.astimezone(istanbul).date()
             if local_day < first_day or local_day > local_today or published > now + timedelta(minutes=10):
                 continue
-            key = (scope, title.casefold())
+            key = title.casefold()
             article = items.setdefault(key, {
                 "title": title,
                 "url": link,
@@ -67,14 +74,15 @@ def fetch_candidates(now):
             })
             if category not in article["categories"]:
                 article["categories"].append(category)
-    # Bound Jev's work: keep up to three newest candidates per scope and local day.
+    # Keep the newest PER_CATEGORY_DAY candidates per scope, local day and category,
+    # so tourism is not crowded out by economy headlines.
     articles = sorted(items.values(), key=lambda x: x["published_at"], reverse=True)
     selected = []
     per_day = {}
     for a in articles:
         local_day = datetime.fromisoformat(a["published_at"].replace("Z", "+00:00")).astimezone(istanbul).date().isoformat()
-        key = (a["scope"], local_day)
-        if per_day.get(key, 0) >= 3:
+        key = (a["scope"], local_day, a["categories"][0])
+        if per_day.get(key, 0) >= PER_CATEGORY_DAY:
             continue
         per_day[key] = per_day.get(key, 0) + 1
         a["id"] = f"n{len(selected)}"
@@ -104,7 +112,7 @@ def choose_with_jev(articles):
     if not api_key:
         raise MissingKey()
     state = {
-        "purpose": "Public, source-linked seven-day AI-and-economy news feed. Each candidate is a recent Google News RSS record.",
+        "purpose": "Public, source-linked seven-day Turkish-language AI, economy and tourism news feed. Each candidate is a recent Google News RSS record.",
         "candidate_records": [
             {"id": a["id"], "title": a["title"], "source": a["source"], "published_at": a["published_at"], "region": a["scope"], "topics": a["categories"]}
             for a in articles
@@ -115,12 +123,12 @@ def choose_with_jev(articles):
         questions[a["id"]] = {
             "type": "noul",
             "instructions": {
-                "question": "Would an editor include this specific candidate in the public AI-and-economy news feed?",
+                "question": "Would an editor include this specific candidate in the public AI, economy and tourism news feed?",
                 "candidate": {"id": a["id"], "title": a["title"], "source": a["source"], "published_at": a["published_at"], "region": a["scope"], "topics": a["categories"]},
             },
             "criteria": {
-                "true": "The headline reports a concrete, recent and informative development relevant to AI, the economy, business, markets, technology infrastructure, energy, investment, or their intersection.",
-                "false": "The headline is off-topic, promotional or an advertisement, a routine price move, unsupported speculation, a duplicate-like rewrite, or lacks a clear recent news event relevant to AI or the economy.",
+                "true": "The headline reports a concrete, recent and informative development relevant to AI, the economy, tourism, business, markets, technology infrastructure, energy, investment, or their intersection.",
+                "false": "The headline is off-topic, promotional or an advertisement, a routine price move, unsupported speculation, a duplicate-like rewrite, or lacks a clear recent news event relevant to AI, the economy or tourism.",
             },
         }
     payload = {"model": MODEL, "state": state, "questions": questions}
