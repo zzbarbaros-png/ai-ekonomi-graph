@@ -85,7 +85,7 @@ class MissingKey(RuntimeError):
     pass
 
 # Simple fallback filter used only when TYPESAFE_API_KEY is not configured.
-SPAM_WORDS = ("sponsored", "advertorial", "sponsorlu", "reklam", "kampanya", "indirim", "coupon", "promo code")
+SPAM_WORDS = ("sponsored", "advertorial", "sponsorlu", "reklamdır", "promo code", "coupon code", "indirim kodu", "kupon kodu")
 
 def choose_with_keywords(articles):
     kept = []
