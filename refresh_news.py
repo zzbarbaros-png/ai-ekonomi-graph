@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Fetch current Google News RSS headlines and use TypeSafe Jev to select them."""
+"""Fetch current Google News RSS headlines and select them.
+
+With TYPESAFE_API_KEY set, TypeSafe Jev decides which headlines to keep.
+Without it, a simple keyword filter is used so the site still gets news.
+"""
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import quote_plus, urlparse
@@ -77,12 +81,28 @@ def fetch_candidates(now):
         selected.append(a)
     return selected
 
+class MissingKey(RuntimeError):
+    pass
+
+# Simple fallback filter used only when TYPESAFE_API_KEY is not configured.
+SPAM_WORDS = ("sponsored", "advertorial", "sponsorlu", "reklamdır", "promo code", "coupon code", "indirim kodu", "kupon kodu")
+
+def choose_with_keywords(articles):
+    kept = []
+    for a in articles:
+        if any(w in a["title"].casefold() for w in SPAM_WORDS):
+            continue
+        clean_article = {k: v for k, v in a.items() if k != "id"}
+        clean_article["selection"] = "keyword"
+        kept.append(clean_article)
+    return kept
+
 def choose_with_jev(articles):
     if not articles:
         return [], MODEL
     api_key = os.environ.get("TYPESAFE_API_KEY")
     if not api_key:
-        raise RuntimeError("TYPESAFE_API_KEY is not set; refusing to publish unselected headlines.")
+        raise MissingKey()
     state = {
         "purpose": "Public, source-linked seven-day AI-and-economy news feed. Each candidate is a recent Google News RSS record.",
         "candidate_records": [
@@ -128,9 +148,15 @@ def main():
     now = datetime.now(timezone.utc)
     candidates = fetch_candidates(now)
     if candidates:
-        kept, model = choose_with_jev(candidates)
-        selector = f"TypeSafe {model}"
-        selection_status = "selected"
+        try:
+            kept, model = choose_with_jev(candidates)
+            selector = f"TypeSafe {model}"
+            selection_status = "selected"
+        except MissingKey:
+            print("TYPESAFE_API_KEY is not set; using the simple keyword filter.")
+            kept = choose_with_keywords(candidates)
+            selector = "Anahtar sözcük filtresi"
+            selection_status = "keyword_filter"
     else:
         kept, selector, selection_status = [], "TypeSafe Jev (no candidates; no call)", "no_candidates"
     output = {
@@ -148,7 +174,7 @@ def main():
     with open(target, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"TypeSafe selected {len(kept)} of {len(candidates)} candidate headlines.")
+    print(f"{selector}: kept {len(kept)} of {len(candidates)} candidate headlines.")
 
 if __name__ == "__main__":
     main()

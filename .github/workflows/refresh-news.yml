@@ -11,12 +11,13 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Fetch headlines and select with TypeSafe Jev
+      - name: Fetch headlines and select them
         env:
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
         run: python refresh_news.py
@@ -28,6 +29,7 @@ jobs:
           if git diff --cached --quiet; then
             echo 'No news changes.'
           else
-            git commit -m 'chore: refresh TypeSafe-selected news feed'
+            git commit -m 'chore: refresh news feed'
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
