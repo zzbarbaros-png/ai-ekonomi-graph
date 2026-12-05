@@ -13,7 +13,7 @@ Ekonomi ve yapay zekâ haberlerini Dünya/Türkiye kapsamıyla gösteren, koyu t
 
 ## Yayına alma (ilk kez)
 
-1. **Siteyi aç:** GitHub'da depoya git → **Settings → Pages**. *Build and deployment* altında **Source: Deploy from a branch**, **Branch: `main`**, klasör **`/ (root)`** seç → **Save**.
+1. **Siteyi aç:** GitHub'da depoya git → **Settings → Pages**. *Build and deployment* altında **Source: GitHub Actions** seç. (`Deploy site to GitHub Pages` iş akışı siteyi her güncellemede kendisi yayınlar.)
 2. 1–2 dakika bekle. Aynı sayfanın üstünde adres çıkar: `https://zzbarbaros-png.github.io/ai-ekonomi-graph/`
 3. **Haberleri ilk kez çek:** **Actions** sekmesi → solda **Refresh and select news** → **Run workflow** → **Run workflow**. Yeşil tik çıkınca `news.json` güncellenir, site birkaç dakika içinde haberleri gösterir.
 4. Sonrasında haberler GitHub Actions ile 6 saatte bir kendiliğinden yenilenir (`17 */6 * * *`, UTC).
