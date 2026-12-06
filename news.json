@@ -1,16 +1,71 @@
 {
-  "generated_at": "2026-12-05T20:34:08.755309Z",
+  "generated_at": "2026-12-06T07:39:21.060001Z",
   "provider": "Google News RSS",
   "selector": "Anahtar sözcük filtresi",
   "selection_status": "keyword_filter",
-  "candidate_count": 67,
+  "candidate_count": 69,
   "refresh_interval_hours": 6,
   "articles": [
     {
-      "title": "Yarı İletken Odaklı VanEck ETF Piyasa Gündeminde - Dosya Haber",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNelMwVjI2U1p1VFRUb1o0eWFuUEdjbWdRbms4SnFkeVRtbVpJTkk0ODl6dzdrQ3NTUmVDUFFPYlVsc0lqRXY1NnVEQnJyaGoxT1ktVkhaQklFQ05tUWl2VWs3cGNzZlNiNzNaRF9qSGVPOEt4eE1QU3RUaFREX1NteGt6eUE3dC14eTN0V2tiU0w?oc=5",
+      "title": "2027 bütçe görüşmeleri yarın TBMM'de başlıyor - Sanayi Gazetesi",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOb3JaRU9PREhrY0hWMU9GYTJWZGVTOUF2dThocVVZQlZYX2RmZGkySVRRNnJyajNXMVFTNHVqMzFzWlUyZnVrUHlDT29iUjRqeU00dFpudkF4Y3NWaUFmcTkzQ0d2cklUNnpCd2g4TS1USVRKeGVCWU15NTFEc2Jad1J0QWV1M1kwbGpzcVZMNEtuY0E?oc=5",
+      "source": "Sanayi Gazetesi",
+      "published_at": "2026-12-06T07:11:56Z",
+      "scope": "turkey",
+      "categories": [
+        "Ekonomi"
+      ],
+      "selection": "keyword"
+    },
+    {
+      "title": "Mehmet Şimşek: \"2027'de önceliğimiz sanayi, enerji ve dijital dönüşüm\" - Sanayi Gazetesi",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQ1diNGJaS3J5VkhrREt3bm8wRm0xTFdFVEpFNDJBdXU1Y2I3eFo4bDZjR1VyOGRMYmFWRmpEZzRQT25lSlJPek9vbHpUMW9QbVczSDhnMUtyYjJaTGZpSHNiNVI3dElTWUJiN2Q0SXJhOEY3UVAyYjhmUTdWQ205VHpCb1k2VGw2SE15NlZOSVFTRnlsMGFkMjE4dlFhUVN3SGxDSjU4ZXBhTmNGcmc?oc=5",
+      "source": "Sanayi Gazetesi",
+      "published_at": "2026-12-06T06:45:00Z",
+      "scope": "turkey",
+      "categories": [
+        "Ekonomi"
+      ],
+      "selection": "keyword"
+    },
+    {
+      "title": "CEO Jensen Huang Nvidia'ya geri dönüyor: Yapay zeka çağında kurumsal yönetişimin bir sınavı. - Vietnam.vn",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOT3NWTDZhSUpTSUFoT3NiWVZmcGtGbkZBa3NuT0xNWEpNb1pSeXJSVnpNWnAzSm4ySGg4T0EwcTUwZUQzck40b3VfUmg1UDRHSlp5aTYzYUwzWENoNEVxbkJtZHZ5UVIteVRpZkFfeEpUalFndUp1YjB2OGZDbEZWai1oZzhkZmxPQzZaTUQ0WTFTOE14R2hncWxyaVk5YWJpTU1kdUxxV1VmOVlUNVl5czg3M1p0Zw?oc=5",
+      "source": "Vietnam.vn",
+      "published_at": "2026-12-06T03:52:29Z",
+      "scope": "global",
+      "categories": [
+        "Yapay zekâ"
+      ],
+      "selection": "keyword"
+    },
+    {
+      "title": "MI6, Çin ile yapay zeka alanında bir yardım hattı kurulmasını öneriyor. - Vietnam.vn",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNcmw3N3ZId2JqNllVVFJ3T2hqQUhodmpiaHRVbkF5LWRVd0dKZ0dpZ1EwNVBBZGtoRmVtUS1fVk1QelRmM0JHVEdHSnNmNkFmVVZmNzFkd0txTVYzelJiUHAzNVF2RUpOY19zNHc3QjNJNkZXcXBsOVFRT2lpRHkwLXBSOA?oc=5",
+      "source": "Vietnam.vn",
+      "published_at": "2026-12-06T03:52:26Z",
+      "scope": "global",
+      "categories": [
+        "Yapay zekâ"
+      ],
+      "selection": "keyword"
+    },
+    {
+      "title": "Altın fiyatları güçlü bir şekilde toparlandı, iyimserlik geri döndü, ancak yatırımcılar Fed'in faiz oranı kararı öncesinde bölünmüş durumdaydı. - Vietnam.vn",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNSE1wb3J4NUFCMU1LcTktajRQZ296YUxRY0pPOV9jTkZINEtGRDBMWGplal9IZXlXRF9rVWFMUXRFYU0yQzF0N0I3QkZWMFdGZ0tONjc5M0VZRk5NNDlLQlBqQzlMRDc2Z3dDLVg2NmhENlVoTll5OExjVkpSaHE2MWs2T2VwTFUzSWhnbWtCLS0xeXJtU1pUX3N4VmhOaW8tUk9hWUJWQmZZRThEbWlxYmpJUzdJeU1GOElBVklTSWhydWNk?oc=5",
+      "source": "Vietnam.vn",
+      "published_at": "2026-12-06T02:06:14Z",
+      "scope": "global",
+      "categories": [
+        "Ekonomi"
+      ],
+      "selection": "keyword"
+    },
+    {
+      "title": "Nvidia'nın 200 Bin Çipi İsrail Şebekesini Zorlayacak - Dosya Haber",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQQmJvdi1ZNFFUODkwdlJxa25Qa25VSVVobXFmemd6OXZEYUVkZEJySElHNnIycWhoS3FEMFJCZ3dNLUo5Z25qbjd2TFE5Q1NzU3Bod0xBZUJEcUxSRGFrczJySXhfdW5kQ2RtYlNwdV9RWHRzVnd2ZFhoWkZ5WkY0cHk1UTZESmxXVGpmXzFTckRHMmdMa0E?oc=5",
       "source": "Dosya Haber",
-      "published_at": "2026-12-05T19:40:21Z",
+      "published_at": "2026-12-05T22:16:00Z",
       "scope": "turkey",
       "categories": [
         "Yapay zekâ"
@@ -18,10 +73,21 @@
       "selection": "keyword"
     },
     {
-      "title": "OpenAI ve Anthropic'ten kritik keşif: Şifreleme sistemlerinde zafiyet bulundu - CNBC-e",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOM3ZTdFdxNlp5LVZPbzQ3aGNTZ2lhYm1iM3pJMTNYQmJ2bDEyUmFzd2M5dWxCODN1alZXMFlCcmhuTm1yT25nYi12b3JYMGhraDZMZlZlN3VaMDB1LTZDMGxJTkk5YW5PMW0zenNVdmpDOWp4MzNTTU5QbjVHaHNzTGJDQUlYdVlnUTMwVkZaUzhBUk5YNXpvYWs1VDhpU044amJSdmxHOFJfUVVqQ0FqcmFqa2FUUQ?oc=5",
-      "source": "CNBC-e",
-      "published_at": "2026-12-05T19:17:43Z",
+      "title": "16 Kasım 2026, benzin ve dizel fiyatları: Düşüş trendi devam ediyor. - Vietnam.vn",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1QMHp3VEk4OUtOOFNZeDVVMVh3WFVzX2h2amprdmZjNG1VQm91SGNtTTA2VUJ5RER1Z3REM3AtRWlZcDdfTnZ4NmFfOExjVmswR0NfenRNZTE1R3dQRVBXdDhvMWlFU1hUZXMtcTNnaDFGeGhYSUdlVA?oc=5",
+      "source": "Vietnam.vn",
+      "published_at": "2026-12-05T22:13:17Z",
+      "scope": "global",
+      "categories": [
+        "Ekonomi"
+      ],
+      "selection": "keyword"
+    },
+    {
+      "title": "Yapay zeka testinde şifreleme açığı bulundu: OpenAI ve Anthropic takvimi öne çekti - Dünya Gazetesi",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOMU1SSDk0Y3JaS283ZmwxYk1wQ09sSXZncldoUXVzTmlFT09MYkhKTTk3eUtfeXpCU1N5X3BrWXdoQVpKT2I4bUZrdVUxenc3X2lZNlFib3FYQTRsSThId3RMRXhQTUdfX1V2U0FfQnFtMGE1R3g2WVlLdGJ1NHB6UEVmZEdlU0NELTNPeTlWMnMzYUkyZWIzWWZWblprSV80b1ZtQlY2VFFIZUZaZU8yRHJfYlFZZTZjeG1JX0tuYnhjblRTZXJ3LW1RbWs0MGxEWnk0S3c0WlkwZzg0WGFN?oc=5",
+      "source": "Dünya Gazetesi",
+      "published_at": "2026-12-05T20:58:00Z",
       "scope": "global",
       "categories": [
         "Yapay zekâ"
@@ -29,11 +95,22 @@
       "selection": "keyword"
     },
     {
-      "title": "Anthropic ve OpenAI, internetin kriptografik güvenliğinde zayıflıklar tespit ettiklerini bildirdi - Anadolu Ajansı",
-      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxObDV0Q1o2aDZSSzBsVDlIUHpkbVNYTnU3djRRQU0tMGk5a2d2VkhmVkV5ZnM2WHNUYUpqZjlrQmZpdUxLcHh1N2x3TEZoSkJOZ2pRTmhrZnhnRzI3cVdHMzFia2pLOF9jZE1aRHk1TWhvRmgzSmVFMEZ3SlZickIyMnZidzk1Q1EyNXRDWE50cUsyd2s5aDZwYUNJUF9Zdm1iTWhITVF6Rmt1N1c4cTlsU2FWc3I2REt6VFlvaXlIWHVPeXNKb29oOW04Z2J5TDdJdl9qeElURGVsUlZKWVE?oc=5",
-      "source": "Anadolu Ajansı",
-      "published_at": "2026-12-05T18:44:06Z",
+      "title": "OpenAI ve Anthropic’ten Ortak açıklama: Yapay Zeka, İnterneti Koruyan Şifrelemede Zayıflıklar Buldu - CozumPark",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPd0FoTHZ1QUlZZlFxWE9mSFVSQ2hwQ2ZJcTBuMG5wc3kzMWZqT3l6ZVVWMHlzMk1wZGgwU1JlREdEOFNGVTZaMzlTWlMyRmpJOG1XaU8tb3VJcktsOGJheHpnZ3d5VGQ4NFozNnplYVhVb0h2YWNnN1pTc0hxbnpRTmhJLWdBNi14RDdlZ3BJRjJSVzdhcEdrbjRyRk1OVHhxUVdSVHEtbDU0XzFVY0ZrWkZPTGdxbDJmdklKQWJnWlA?oc=5",
+      "source": "CozumPark",
+      "published_at": "2026-12-05T20:22:52Z",
       "scope": "global",
+      "categories": [
+        "Yapay zekâ"
+      ],
+      "selection": "keyword"
+    },
+    {
+      "title": "Yarı İletken Odaklı VanEck ETF Piyasa Gündeminde - Dosya Haber",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNelMwVjI2U1p1VFRUb1o0eWFuUEdjbWdRbms4SnFkeVRtbVpJTkk0ODl6dzdrQ3NTUmVDUFFPYlVsc0lqRXY1NnVEQnJyaGoxT1ktVkhaQklFQ05tUWl2VWs3cGNzZlNiNzNaRF9qSGVPOEt4eE1QU3RUaFREX1NteGt6eUE3dC14eTN0V2tiU0w?oc=5",
+      "source": "Dosya Haber",
+      "published_at": "2026-12-05T19:40:21Z",
+      "scope": "turkey",
       "categories": [
         "Yapay zekâ"
       ],
@@ -139,17 +216,6 @@
       "selection": "keyword"
     },
     {
-      "title": "Bu hafta yatırım araçlarının performansı nasıldı? - EKOTÜRK",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRWcxS0lxdUZUYnV3M1FJRXNXTXRtVG1ta2ZUbWpxYTU0WE1FU05hM3dXVnZOQW1DazlVbmRlV3ozRXh2X3l2eFk4UExVVXVGSW1TYmdzc19KUzZqcEtQaG5Pazh2TjJ5bkxFLVl6bkF2VlZEQnVUNzZ3UnBLcnJnOUR2ZmpCU19ZZzlVU1NR?oc=5",
-      "source": "EKOTÜRK",
-      "published_at": "2026-12-04T20:43:43Z",
-      "scope": "turkey",
-      "categories": [
-        "Ekonomi"
-      ],
-      "selection": "keyword"
-    },
-    {
       "title": "Nvidia'nın yapay zekâ çipleri Çin'e kaçak yollarla mı ulaşıyor? Huang ne itiraf etti? - Nirvana Haber",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOY1FHSUdUOEtLXzIwWTI4UjhVZzRyRlZrZTJtNVhBbjBFMHNGRGNFeGlWcGR3RndUVThjWnBQYWFQb3pKY1NoNGh2RFhITHlySGNqMzFJS2IxUzY0bFUtc3hMTHpWS01VUmY1QmFSV1cxUzBrcVh4a2V6Smdrd0M2RGxuQkY5WUdmMGsyTGp4Uk1rUEdFZ0VDaTNsTGJzYVdFMGYzc3h0dkE1T2RyYVZHOURrTmU?oc=5",
       "source": "Nirvana Haber",
@@ -201,6 +267,17 @@
       "scope": "turkey",
       "categories": [
         "Yapay zekâ"
+      ],
+      "selection": "keyword"
+    },
+    {
+      "title": "ABD Hisseleri Neden Düşüyor? Amerikan Borsalarında Düşüşün Nedenleri - YatırımX",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNR1FtZnVuTFZmR3BXRHlfSFZ6Mm9HbjEyNDRfTm13dy1mb2pQdEhGdDZQTG1uOXJ3Z1RqOTJYc2RsOHFkdXR2TmhWSFJQVDdXMEhwYWhTZlJNTGZlMGNzMTRQQzJubmFuZFUyUXF6Z2lQTmJsaTRESlNVbFB4NE56LWttQnJlc3JaOHJMcTB2dFZZekdvVXlNQ2hKOTZnRjMwbjExa3B5MVhGT0Np?oc=5",
+      "source": "YatırımX",
+      "published_at": "2026-12-04T17:54:58Z",
+      "scope": "turkey",
+      "categories": [
+        "Ekonomi"
       ],
       "selection": "keyword"
     },
@@ -304,6 +381,17 @@
       "selection": "keyword"
     },
     {
+      "title": "Nvidia İsrail Yatırımlarını İkiye Katlıyor - Yapay Zeka Hamlesi - Finans Hattı",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPV09qM0phVVFmSzJMeFpQOS1tMG1HeHNURHhfZlNtc1dMX213LVRHdFJOTG1ObTJmdDdTYUYxZWhmUXdTdThna1l4a1QyMzdwM1pwMldMUlpPcHplWlF5cXFCcTZVdDYwUUFvdmRSX0ZaMFlVbUd4UnI0QmNuV0JfNXFfYktram4zUlE?oc=5",
+      "source": "Finans Hattı",
+      "published_at": "2026-12-03T17:45:09Z",
+      "scope": "turkey",
+      "categories": [
+        "Yapay zekâ"
+      ],
+      "selection": "keyword"
+    },
+    {
       "title": "Booking.com’da rezervasyon iptal oranı otellerin kendi sitelerinin iki katını aştı",
       "url": "https://www.turizmlog.com/haber/booking-com-da-rezervasyon-iptal-orani-otellerin-kendi-sitelerinin-iki-katini-as",
       "source": "Turizmlog",
@@ -311,17 +399,6 @@
       "scope": "turkey",
       "categories": [
         "Turizm"
-      ],
-      "selection": "keyword"
-    },
-    {
-      "title": "Milyarderlerin yatırım rotası: Borsadan vazgeçmiyor - Sözcü Gazetesi",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQbGFENFlzUjJDYXlkem00bldmUlEtN09nU0dER0NrNUk5bllWZ1RsUm94eXlNb0p0MDBELU1LZXQxLUJTSWdBODd0NGU5eVlIMHVUb3h4UVBldEZtaVVNVGdHZGk0UFdSUnhSYW43czg0Q012amV0ZnIxNTlKazllQWlkS19WTVJHU1JpMHhLeGU?oc=5",
-      "source": "Sözcü Gazetesi",
-      "published_at": "2026-12-03T12:24:33Z",
-      "scope": "turkey",
-      "categories": [
-        "Yapay zekâ"
       ],
       "selection": "keyword"
     },
@@ -403,28 +480,6 @@
       "selection": "keyword"
     },
     {
-      "title": "SCSP–NVIDIA Çalışma Grubu, Yapay Zekâ ve İş Gücü İçin 19 Öneri Açıkladı - Unite.AI",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNNFZsakpfU0QwZThqOEVMOUdnOTBHVm1xdWJId1FpdUxFWWpJMnZ3RlpmX0c3aDE0UU9PTmNkbGxONGZjemtNU0ZQMy1CcUMzd0l3UkdkSERlRGRuSngyQkgzWlRIbGRGUTd6N2xSendLcXJuVUlMVUhYTE1MTDd1WW9DS3NMZ2J6LVg4Z2JmNA?oc=5",
-      "source": "Unite.AI",
-      "published_at": "2026-12-02T17:05:05Z",
-      "scope": "global",
-      "categories": [
-        "Yapay zekâ"
-      ],
-      "selection": "keyword"
-    },
-    {
-      "title": "Google’ın Eğitimde Yapay Zekâ Politikası Mahkemeye Taşındı - CozumPark",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPOEpXclpMSEZrNF9CejFVUUN1R2xOeEdOVG9QckpQaVVNTlJrVDcyOXNkZGN2Mnpha3JMbjRiU3NlZmxzMndBbmxjSjR6UHAyeHNBOXZqc0htQTU1WEU0Mlh2Q1BxamEwdmdlRmRSbzVGb01QMmx6R0JrOU1sNExRWVpac2ZzQjgtLVItUw?oc=5",
-      "source": "CozumPark",
-      "published_at": "2026-12-02T17:02:48Z",
-      "scope": "global",
-      "categories": [
-        "Yapay zekâ"
-      ],
-      "selection": "keyword"
-    },
-    {
       "title": "Altın fiyatları 3.700 dolar/ons seviyesine yaklaşıyor: Fed'in trende ilişkin kararı bekleniyor. - Vietnam.vn",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPcmp5djNVcEo4cnZlRUJLSGdwQ2pjWjMyY1dMUmZfNHZ1U1UzZVN4UW5wY1hvOXMzR05ibThDUFFlVHljZDl4RWF1b2lQamFvUEFRclF4N0VXaC0xUmM1TEtOeVRSUlpDTDVsSEVLTmVqdXdleGZ0Rk01QjBvdzJGUlAxcHFNcE85d0gxNg?oc=5",
       "source": "Vietnam.vn",
@@ -469,6 +524,17 @@
       "selection": "keyword"
     },
     {
+      "title": "Wall Street'te yapay zeka hisseleri ivme kaybetti! ABD tahvil faizleri yüzde 5'in üzerinde - İstanbul Ticaret Gazetesi",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNZWVtQXZxNDdDQ0JocWRHTmJkcjdHRHBYRlhRS1YxVXgtZUQ5aFBDZHFhRWoyN1pWMnN2ZU9oN0VMLXlxRzJPMDFRLUhObnBTTm85SEd0bnU0ckJ0VWg4RnlOenVfMDBqaVVnYXN3QTlnV0Z6YWYtTkF4OE13ellGYVB6cGNNNFRCZGZyWnFFSE5ZcHZmLU0zR2M3SDVYNEZOTDVZNmNHRno1S3ZjNjJNVFRKSjNBOXRuUV8xaXFiNFA?oc=5",
+      "source": "İstanbul Ticaret Gazetesi",
+      "published_at": "2026-12-02T15:24:10Z",
+      "scope": "global",
+      "categories": [
+        "Yapay zekâ"
+      ],
+      "selection": "keyword"
+    },
+    {
       "title": "Perge Antik Kenti’nde yaklaşık 1.800 yıllık mermer kadın heykeli bulundu",
       "url": "https://www.turizmlog.com/haber/perge-antik-kentinde-yaklasik-1800-yillik-mermer-kadin-heykeli-bulundu",
       "source": "Turizmlog",
@@ -476,6 +542,17 @@
       "scope": "turkey",
       "categories": [
         "Turizm"
+      ],
+      "selection": "keyword"
+    },
+    {
+      "title": "Yapay zeka rekabetinde yazılım engeli: Nvidia'nın CUDA ekosistemi Çin'e karşı avantaj sağlıyor - İstanbul Ticaret Gazetesi",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPeUNGQU9VSlQ0cWlMcHItR2RYdE1fbG9Lb3ZIaVJwMGJSMXBrMDl2VjY0ZGVmcjF6cUg1YnREajRGMHItNk9VQ0piT2dpcUVBM1FteWZVczdnZjMyTHJJcWlPdTNUMEx1aHQ5TDI3MmlVNHQ5OTRROEVUMzNRUUJEWlVZWlMyNDlUS3p2THI3MzRKS29mZGhGa0p0NDhvTVdNXy10dDduLW1FY0RGcWFCRFdPUnE0RXRMWVJ0LVloMVl2am9ETHc?oc=5",
+      "source": "İstanbul Ticaret Gazetesi",
+      "published_at": "2026-12-02T13:46:57Z",
+      "scope": "global",
+      "categories": [
+        "Yapay zekâ"
       ],
       "selection": "keyword"
     },
@@ -502,6 +579,28 @@
       "selection": "keyword"
     },
     {
+      "title": "Nvidia CEO'su Huang, Alice Huang'ın \"Çin casusu\" olduğuna inanmadığını söyledi - Anadolu Ajansı",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQeVIzV19UTGhiWmdOaXRwcS1feWk5dWtzNkRtR3VqNEYzbDI1RDBfMW1uWmwwNERNc21fUl8xSXJ4TlZ5ZHkxbVFpZC1ZRldhbHhKVlNSV2g5QzN1VWFFZXlsRlBOUHlOR3RZRzAxWC1YbzBKV21FT1JBRzR6eV9QMmtEOG5ZYVBaRHdCYkFrdWl2Wm8tdzlCTi1jbHlHMkVDb2hjSFAtdVVCU1l1NWNwNHJuRkFSVkFUR0pSUUdaaw?oc=5",
+      "source": "Anadolu Ajansı",
+      "published_at": "2026-12-01T17:07:42Z",
+      "scope": "global",
+      "categories": [
+        "Yapay zekâ"
+      ],
+      "selection": "keyword"
+    },
+    {
+      "title": "Kahve araştırması sonuçları açıklandı; Kişi başına haftada ortalama 10 fincan Türk kahvesi - Cumhuriyet",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOeEpUTFN6YjdMcEk0VXNTY01MT01mV0hqdWhEbVNuaGE3Xzl6VTdyUnVrUDg4MFBxdzkzTTNyRm4zSTJGaEJxNDhza2pMV1pSeHhUMG93bWhaUGEtc0VMSVUxQnNkS2RTQlNkaHc4TFNYU3lDY2gxMm5DZWNOejdvdHNleWM0RTYxVHFCZ0ZEaE85d0I5aEZrdmxoQ2RVeldFdExBcjBSUjMyQjhVNFNGdlcyaGxycmV4MVhTa0djb0Vtbk92bWhtTzhBaXlZTFZkSkxzck1FcHVNQ2M?oc=5",
+      "source": "Cumhuriyet",
+      "published_at": "2026-12-01T16:40:00Z",
+      "scope": "turkey",
+      "categories": [
+        "Yapay zekâ"
+      ],
+      "selection": "keyword"
+    },
+    {
       "title": "KAP *** FORD OTOMOTİV SANAYİ A.Ş. *** FROTO *** Şirket Genel Bilgi Formu - Yeni Şafak",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZkNxQks3V1R4SDhtZlhVU0UzSlg1cWpJcjUyZkp4V21oMlVGZzlRd18xRzJ1WENKbmdPaVh2VHpDa1E2OFBEZWNpYl8zZWdrdnNKS19Vb285bkxsOWZtUmxhR3NYVDVNb2dfS1pZb192c2NhTGF1WlBKZFJWVV9yTGlWSDJBZFZjTlVKWjJlWG5zZlZmUS1pT05MRXVLODU3bEhRTmdSbVl0akxKZEFvanBTMVE?oc=5",
       "source": "Yeni Şafak",
@@ -516,7 +615,7 @@
       "title": "Nvidia ve SpaceX'ten uzayda yapay zeka veri merkezleri kurmak için işbirliği - Anadolu Ajansı",
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPSGppZ1R4M3lGZWdVclhubDFTeVV2N1k3R3RWRHV5RUlwOUNpRUhYR3dORVdwMl9UUzNJVURRTFNJNVlYdXlZX0F6RHNMeDdObmg5VVNtVm1fd3JTeVB2RFJkRldpcW51NmQyRkpjZ0JQOTR6cUN0Y0gxeTFGLWpWYmw2UmFrTUZNeHM3VW1Gd1Y4ZS14QW1ZRnBESm1ESkRCN1B6U3ZHLWtlSExIUkdfTFlvRzJNX0Fjcjg3OUtNSDNwdw?oc=5",
       "source": "Anadolu Ajansı",
-      "published_at": "2026-12-01T15:06:13Z",
+      "published_at": "2026-12-01T15:08:24Z",
       "scope": "turkey",
       "categories": [
         "Yapay zekâ"
@@ -531,17 +630,6 @@
       "scope": "global",
       "categories": [
         "Ekonomi"
-      ],
-      "selection": "keyword"
-    },
-    {
-      "title": "Nvidia ve SpaceX'ten uzayda yapay zekâ ortaklığı - Manşet Haber",
-      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSHgzY2lwa19YNC1xOWM0RldJLTItUVBKT1dFVUI1ZlR3YW9lLTlwaS1JV20zcEpub3RBWWJjVzFjSmoyN1F0aW5VWWtjOVVNUVVjVmZ6T2ZCSUJEQTFJRFROOXR2a05HQUszMkNkQUJwNUxISVFXcDc0dnVZTnJVU25CQm1fRGNCbEVQajFKcw?oc=5",
-      "source": "Manşet Haber",
-      "published_at": "2026-12-01T14:57:00Z",
-      "scope": "turkey",
-      "categories": [
-        "Yapay zekâ"
       ],
       "selection": "keyword"
     },
@@ -579,6 +667,17 @@
       "selection": "keyword"
     },
     {
+      "title": "OpenAI'dan süper zeka için iki öneri: Yetenek sınırı ve güvenlik şartı - Dünya Gazetesi",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOaVNTNk9BNVVHQkpJa2ZNWXRMQmtoRG5pazJTTjR0cTUzQmxUVGw3UFVtS2FuY21pcFBreFZJRElfeGI3d2ZUb3Nrb3dnek00aHF2a01VUXFSV0RJYjg5RXRHNnhwRkdsWEduX3ZfQk45R2dMdDdPZUhyMEc2MnJVNWlNSGhRSURiek9nYVhjWHR1dzhmM0JTNkFjQWc3R2xCY0l5TGdfM29xTnJHWFhtMEFQMHVpT3U3ZkdHYmI5N2VNTzV0SGNZWHJvcGQwUQ?oc=5",
+      "source": "Dünya Gazetesi",
+      "published_at": "2026-11-30T20:41:00Z",
+      "scope": "global",
+      "categories": [
+        "Yapay zekâ"
+      ],
+      "selection": "keyword"
+    },
+    {
       "title": "Nvidia İsrail'de yapay zeka fabrikası kuracak | Yapay Zeka Haberleri - Yeni Şafak",
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQWFNUWms1d2x3ZDM1cS1sd1NjVlhpX25DTzM4aDZyRXpYUEFzdGpBaWptZHJHeEJnTWp5bzYzakxadUNQTjB0Wng4N2tya1MtT1RFZGlQT3R1TU5TdUk1Z18ydk11MGJtS3NBaGVDbENMa0tGNDVIX29hRmxEX2VVa3FEbVA4TFFmd25WcEItSFItQQ?oc=5",
       "source": "Yeni Şafak",
@@ -601,17 +700,6 @@
       "selection": "keyword"
     },
     {
-      "title": "Mazota zam mı gelecek? Benzin fiyatları artacak mı? Akaryakıta zam var mı? - Dünya Gazetesi",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMW8yeFBJWlBEVWs1NmFScUNXaUVuYjRkRVBuMFZTV09ZakNNZ05ydGVXRE1SNTJxOWJsNU52QmdQWFRuU2xrbTFiSTR6elJOUWRXb1p3TjNQaHdxLUM4Smp2TEd0TXczNjBhVGUtcUFVd1FxTktCN0NjTVp6TXVZSndKZ2tLTlZFSmNHbWxsQmVsNnNPdVdMVFRfd1BoNmVDaFRzekpSVFJRQjJ1eDgwYVlhYjk?oc=5",
-      "source": "Dünya Gazetesi",
-      "published_at": "2026-11-30T15:01:00Z",
-      "scope": "global",
-      "categories": [
-        "Ekonomi"
-      ],
-      "selection": "keyword"
-    },
-    {
       "title": "Ayder Yaylası’na planlanan üç butik otel için imzalar atıldı",
       "url": "https://www.turizmlog.com/haber/ayder-yaylasina-planlanan-uc-butik-otel-icin-imzalar-atildi",
       "source": "Turizmlog",
@@ -619,6 +707,17 @@
       "scope": "global",
       "categories": [
         "Turizm"
+      ],
+      "selection": "keyword"
+    },
+    {
+      "title": "BRICS+ Thinking, Türkiye’nin dünya ekonomi sıralamasında yükseleceğini öngörüyor - Sanayi Gazetesi",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOMzYyd1dXRHJUSmw0elhYM1JncGZHUjBVSElLWmttcWM3di1IaXdETUhOclBxZ3h3YzA2SjIxakpqUzFmcDhRUU9xb0t3MjNfZWw1ZXRzMmJjbFR0SHlZbVlPakNaaGdsZlY4bi0wVmNldllSRVl3dVlJbWNRcGozMEFBdDdaV21IRk5hTmlUM1lSWlN0bk5XZmdiTlUwQWlSWjJ1eklNYUtOcndOZlU0REd3WFJLblBRN1FlTi1ibw?oc=5",
+      "source": "Sanayi Gazetesi",
+      "published_at": "2026-11-30T12:48:31Z",
+      "scope": "turkey",
+      "categories": [
+        "Ekonomi"
       ],
       "selection": "keyword"
     },
@@ -634,13 +733,13 @@
       "selection": "keyword"
     },
     {
-      "title": "AB hızla sanayide yapay zekayı kullanmayı planlıyor - Anadolu Ajansı",
-      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPb1d5ay1mNnJPZkpFeU9LNlRDVHVFb0J3YXEtbEE3SER1Q3RyVFRLbG85elBYd2h3WXU4SWF5cnZzSnBkd0NrMFpkbHU1Wmctc0I0VGppN3dibDVfQUxBRDJ2QWF0dGZYMWxxOEZ1RkV0NzFlVmJuQjZmQUZYYWpQRXRQMHBqZnJOTmJ3eVpjVkxTWG4yMUZN?oc=5",
-      "source": "Anadolu Ajansı",
-      "published_at": "2026-11-30T11:26:03Z",
+      "title": "Petrol fiyatlarında Haziran'dan bu yana ilk - Ekonomi Haberleri - A Para",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNQmM3SDZFNDdheGhMSE5ERnlqQms2N1V2X09HcUxQN3ZXZGxXaUtJZDg4LUFULVZRMjlCUXVKZm9JMDZyWlNJUmJoU1RfN1RtTHcwSE1ubHpSOHVpQW1yeklyaU5ucnA5Q0I4UzU4dXZDYWVobHh2QWcwSnBvUzlyNW1rVkhReGw2cU4xYWhNbw?oc=5",
+      "source": "A Para",
+      "published_at": "2026-11-30T08:53:56Z",
       "scope": "global",
       "categories": [
-        "Yapay zekâ"
+        "Ekonomi"
       ],
       "selection": "keyword"
     },
@@ -656,17 +755,6 @@
       "selection": "keyword"
     },
     {
-      "title": "Çin'in LNG ithalatında yüzde 15 düşüş bekleniyor - EKOTÜRK",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNa2F4alU2S1U3Z1lFaVdDWVRVRmFSejB1ZmVuMlhaeFJVeVJFN3RkOG1kNEdYR2k0TlY4aWdHbjFoVmRFaHpscFQ3cG9CU3JhMng4c3g3cE1LV3c2WVdmMUpKOTFFZWc4eVFiOThoQmh1VkRzT3g1RlJQbEZLRWF5RjdELXFhMWJJ?oc=5",
-      "source": "EKOTÜRK",
-      "published_at": "2026-11-30T07:22:26Z",
-      "scope": "turkey",
-      "categories": [
-        "Ekonomi"
-      ],
-      "selection": "keyword"
-    },
-    {
       "title": "Kozaklı’da termal turizm için 2026 beklentisi 200 binin üzerinde",
       "url": "https://www.turizmlog.com/haber/kozaklida-termal-turizm-icin-2026-beklentisi-200-binin-uzerinde",
       "source": "Turizmlog",
@@ -674,72 +762,6 @@
       "scope": "global",
       "categories": [
         "Turizm"
-      ],
-      "selection": "keyword"
-    },
-    {
-      "title": "Dünyanın en değerli otomotiv şirketleri açıklandı: İki Türk devi listede - Yeni Şafak",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxON3lsbVZiaWFlb2NRRGlKeWp6M2pIT0tBeldBdkVlUTRrZ2w0emkwZnQzanM3NTBmOXBkM1FNd3JIMURrWWl6eFh1YjB5bnNUY3FoZDlvdjVpY0JJT29ZSllkUDRkdlZVZTFNODhWQ1lRaFBMcFFSSWtMd19qak4xcWduaWVDZFhxbFZDUjd0QVhIMFpyd19qRHE0VElEMVRhYzFZeDY0cW93ZW5UdmU0b2d4U1c3VU5vUDhzRw?oc=5",
-      "source": "Yeni Şafak",
-      "published_at": "2026-11-29T12:49:07Z",
-      "scope": "turkey",
-      "categories": [
-        "Ekonomi"
-      ],
-      "selection": "keyword"
-    },
-    {
-      "title": "Chaîne des Rôtisseurs Antalya’nın gala yemeğine Corendon Playa Kemer ev sahipliği yaptı",
-      "url": "https://www.turizmlog.com/haber/chaine-des-rotisseurs-antalyanin-gala-yemegine-corendon-playa-kemer-ev-sahipligi",
-      "source": "Turizmlog",
-      "published_at": "2026-11-29T10:00:00Z",
-      "scope": "turkey",
-      "categories": [
-        "Turizm"
-      ],
-      "selection": "keyword"
-    },
-    {
-      "title": "Borsanın değer kaybıyla kapattığı haftada BofA en çok bu hisseleri sattı! - Ekonomim",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQRWdEYWxMV28yWGc4WlhwUktrOGFHZnc5S05mbDZiSmVmZUxFYU9MUUdYdjVWOFBLOXNpY2NkVmotNVNERFdOc0VQdy1Ya2s3N1pveHVPck90T2NIV0xCY1FLNm5IbFlqeE8tYkE4SUcza21fS3hnWnBHbFRQdzZNN2dfTDZQbEhDYS0wNXFQVFhFUWNWSGs2V1BoRXg0Y2E1T3BmU2Y0R2ViS0oxZFhVQkZTekphRmM4bXpMeDBta2lJQ2JIdEE2aUMzLTFGUQ?oc=5",
-      "source": "Ekonomim",
-      "published_at": "2026-11-29T08:11:00Z",
-      "scope": "turkey",
-      "categories": [
-        "Ekonomi"
-      ],
-      "selection": "keyword"
-    },
-    {
-      "title": "Çin: Öğrenciler, okula telefon getirmeleri yasaklandığı için yapay zekâ filmlerini kağıt üzerinde izliyorlar. - Vietnam.vn",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOT0E0djgtWW85dTE0M3l3RDdFMDlHLTc5eXByVGhEcl9VZWd2SXR3cGF2dmJzTGpDWVozb05xdUk3eHFSd0hDWFVRUXpMNDdMM2lOam5SMUlfeUlfWjM2aEs3NFNHM09LQ2hra3liTlBoYWhDUnpiVGdCMDg1cTcwYzF3RDhsSGs3NGtYSzkzcDgwM2c4c1RLNTBRY19GUTZLOWRjbkRhWQ?oc=5",
-      "source": "Vietnam.vn",
-      "published_at": "2026-11-29T08:00:00Z",
-      "scope": "global",
-      "categories": [
-        "Yapay zekâ"
-      ],
-      "selection": "keyword"
-    },
-    {
-      "title": "Çip krizinde yeni dalga: Tedarik 52 haftaya, zam yüzde 20'ye çıktı - Yeniçağ Gazetesi",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQX0V5RS1BcmJPSV9CVzVxWVFDSkZ3dUtuLU1ONXAzSVZkUzJsSkl2SGozcmpOenFDcXd3NG1nN3RyajJoUHlXUWZpdHUtTjdwVEI4MHY1WWZxaXZlcFl3ZHo5RnRiLTB2WXFZaHktS3I1N2JwYXVkdlBnaHN2bk1KWTdaM3UxWE4xbWFRTUlJQjJCYzFpdHpCYnM5ajYzaFZ1Z1pRSXBHdHcwUnV2?oc=5",
-      "source": "Yeniçağ Gazetesi",
-      "published_at": "2026-11-29T05:36:16Z",
-      "scope": "turkey",
-      "categories": [
-        "Yapay zekâ"
-      ],
-      "selection": "keyword"
-    },
-    {
-      "title": "Çip krizinde yeni dalga: Tedarik süreleri uzadı, fiyatlar yüzde 20 arttı - Ekonomim",
-      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOV3pQNEg0Y1FMX1ZoNDE0bmtPaHBFdGtZVkVoX21FTnpmQ3Q5bmV2QUpWUGx4RmZXMERoWkVZSmFHYjZuYWdERXZDMmpKWEFadXBoQ1YxRzQtdk95UncyUGNSczRLTktwMmJsYkZfbXJldUhrcGp2NUFrR3I1TGtuZVliOHVmWGtZOWFjaWhJRFZZdGphUFptV3U0LXNMM3IzMmdnVERyeDA5OXYzZWFhakdLSzR3SUtjTVc3RlJPWVk2SFBsR1owRw?oc=5",
-      "source": "Ekonomim",
-      "published_at": "2026-11-29T05:00:00Z",
-      "scope": "turkey",
-      "categories": [
-        "Yapay zekâ"
       ],
       "selection": "keyword"
     }
