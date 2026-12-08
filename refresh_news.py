@@ -6,12 +6,15 @@ Without it, a simple keyword filter is used so the site still gets news.
 """
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote_plus, urlparse
 from urllib.request import Request, urlopen
 import html
 import json
 import os
+import random
 import re
+import time
 import xml.etree.ElementTree as ET
 
 # Tourism news comes from turizmlog.com (see fetch_turizmlog); it has no RSS feed.
@@ -34,17 +37,83 @@ def clean(s):
 
 TURIZMLOG = "https://www.turizmlog.com"
 TURIZMLOG_MAX = 40
+TURIZMLOG_BUDGET_SECONDS = 120  # cap article fetches so a slow site cannot eat the whole job
 # Headlines mentioning these go to the "Dünya" view; the rest to "Türkiye".
 WORLD_WORDS = ("dünya", "küresel", "avrupa", "abd", "amerika", "almanya", "ingiltere", "rusya", "çin", "japonya",
                "fransa", "paris", "italya", "ispanya", "yunanistan", "dubai", "birleşik arap", "suudi", "mısır",
                "londra", "new york", "uluslararası", "unwto", "iata")
 TR_WORDS = ("türkiye", "türk", "antalya", "istanbul", "izmir", "bodrum", "muğla", "kapadokya", "ankara", "tursab",
             "türsab", "tüketim", "tga", "kültür ve turizm bakan")
+# Short names that are prefixes of unrelated words. "çin" must not match "için" or "çini";
+# "abd" must not match "Abdullah". Apostrophe suffixes ("ABD'li") and Çinli still match.
+STRICT_END = {
+    "abd": r"(?:['’]\w*)?(?!\w)",
+    "çin": r"(?:['’]\w*|li|lı|liler|lıler)?(?!\w)",
+}
+RETRY_STATUSES = {429, 500, 502, 503, 504}
+GOOGLE_HEADERS = {"User-Agent": "AkisNews/1.0 (public RSS reader)", "Accept": "application/rss+xml, application/xml, text/xml, */*"}
+PAGE_HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; AkisNews/1.0; public news reader)"}
 
-def _get(url, timeout=20):
-    req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; AkisNews/1.0; public news reader)"})
-    with urlopen(req, timeout=timeout) as response:
-        return response.read().decode("utf-8", "replace")
+def _retry_delay(attempt, exc):
+    """Seconds to wait. Honor a numeric Retry-After, otherwise exponential backoff with jitter."""
+    headers = getattr(exc, "headers", None)
+    raw = headers.get("Retry-After") if headers is not None and hasattr(headers, "get") else None
+    try:
+        header = float(raw)
+    except (TypeError, ValueError):
+        header = None
+    if header is not None and header > 0:
+        return min(header, 20)
+    return min(20, 2 ** attempt) + random.uniform(0, 0.4)
+
+def _read(url, timeout, attempts=4, headers=None, opener=urlopen, sleep=time.sleep):
+    """GET url. Retry rate limits and transient network errors; other HTTP errors raise immediately."""
+    headers = headers or GOOGLE_HEADERS
+    last = None
+    for attempt in range(attempts):
+        req = Request(url, headers=headers)
+        try:
+            with opener(req, timeout=timeout) as response:
+                return response.read()
+        except HTTPError as e:
+            last = e
+            try:
+                e.close()
+            except Exception:
+                pass
+            if e.code not in RETRY_STATUSES or attempt + 1 == attempts:
+                raise
+            delay = _retry_delay(attempt, e)
+            print(f"HTTP {e.code} from {urlparse(url).hostname}; retrying in {delay:.1f}s ({attempt + 1}/{attempts - 1})")
+            sleep(delay)
+        except (URLError, TimeoutError, ConnectionError) as e:
+            last = e
+            if attempt + 1 == attempts:
+                raise
+            delay = _retry_delay(attempt, e)
+            print(f"Network error from {urlparse(url).hostname}: {e}; retrying in {delay:.1f}s ({attempt + 1}/{attempts - 1})")
+            sleep(delay)
+    raise last
+
+def _get(url, timeout=20, attempts=3):
+    return _read(url, timeout=timeout, attempts=attempts, headers=PAGE_HEADERS).decode("utf-8", "replace")
+
+def load_dotenv(path):
+    """Load KEY=VALUE lines into the environment. Existing variables win; blank values are ignored."""
+    try:
+        fh = open(path, encoding="utf-8")
+    except FileNotFoundError:
+        return
+    with fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key and val and key not in os.environ:
+                os.environ[key] = val
 
 def _meta(page, prop):
     for pattern in (rf'<meta[^>]+(?:property|name)=["\']{re.escape(prop)}["\'][^>]*content=["\']([^"\']*)',
@@ -54,13 +123,39 @@ def _meta(page, prop):
             return clean(html.unescape(m.group(1)))
     return ""
 
+def fold_tr(text):
+    """Lowercase for matching. Map İ and I to i first so İstanbul and İçin do not split under casefold."""
+    return (text or "").replace("İ", "i").replace("I", "i").casefold()
+
+def _has_word(text, words):
+    # Match at a word start so "çin" never matches "için", while "Türklerin" and "Almanya'da" still match.
+    def found(w):
+        end = STRICT_END.get(w, "")
+        return re.search(rf"(?<!\w){re.escape(w)}{end}", text)
+    return any(found(w) for w in words)
+
 def turizmlog_scope(title):
-    t = title.casefold()
-    if any(w in t for w in TR_WORDS):
+    t = fold_tr(title)
+    if _has_word(t, TR_WORDS):
         return "turkey"
-    if any(w in t for w in WORLD_WORDS):
+    if _has_word(t, WORLD_WORDS):
         return "global"
     return "turkey"
+
+def parse_stamp(stamp):
+    """Parse an ISO time. Keep an explicit Z/offset; trim extra fraction digits such as .0000000."""
+    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?)(\.\d+)?(Z|[+-]\d{2}:?\d{2})?", (stamp or "").strip())
+    if not m:
+        raise ValueError(stamp)
+    base, frac, tz = m.groups()
+    frac = (frac or "")[:7]  # '.' plus at most 6 digits
+    if tz == "Z":
+        tz = "+00:00"
+    elif tz and ":" not in tz:
+        tz = tz[:3] + ":" + tz[3:]
+    else:
+        tz = tz or ""
+    return datetime.fromisoformat(base + frac + tz)
 
 def fetch_turizmlog(now, first_day, istanbul):
     """Read recent tourism articles from turizmlog.com. Never fails the whole run."""
@@ -74,10 +169,15 @@ def fetch_turizmlog(now, first_day, istanbul):
         if m.group(1) not in paths:
             paths.append(m.group(1))
     out = []
+    deadline = time.monotonic() + TURIZMLOG_BUDGET_SECONDS
     for path in paths[:TURIZMLOG_MAX]:
+        remaining = deadline - time.monotonic()
+        if remaining <= 1:
+            print("turizmlog.com: time budget used up, keeping what was read so far")
+            break
         url = TURIZMLOG + path
         try:
-            page = _get(url)
+            page = _get(url, timeout=min(10, remaining), attempts=2)
         except Exception as e:
             print(f"Skipped {url}: {e}")
             continue
@@ -89,7 +189,7 @@ def fetch_turizmlog(now, first_day, istanbul):
         if not title or not stamp:
             continue
         try:
-            published = datetime.fromisoformat(stamp[:19])
+            published = parse_stamp(stamp)
         except ValueError:
             continue
         if published.tzinfo is None:
@@ -118,9 +218,11 @@ def fetch_candidates(now):
         locale = LOCALE
         q = quote_plus(f"{query} when:7d")
         url = f"https://news.google.com/rss/search?q={q}&hl={locale[0]}&gl={locale[1]}&ceid={locale[2]}"
-        req = Request(url, headers={"User-Agent": "AkisNews/1.0 (public RSS reader)"})
-        with urlopen(req, timeout=25) as response:
-            root = ET.fromstring(response.read())
+        try:
+            root = ET.fromstring(_read(url, timeout=25, attempts=4, headers=GOOGLE_HEADERS))
+        except (HTTPError, URLError, TimeoutError, ET.ParseError, ConnectionError) as e:
+            raise RuntimeError(f"Google News feed could not be read ({scope}, {category}): {e}") from e
+        time.sleep(1)
         for node in root.findall("./channel/item"):
             title = clean(node.findtext("title"))
             link = clean(node.findtext("link"))
@@ -178,7 +280,7 @@ SPAM_WORDS = ("sponsored", "advertorial", "sponsorlu", "reklamdır", "promo code
 def choose_with_keywords(articles):
     kept = []
     for a in articles:
-        if any(w in a["title"].casefold() for w in SPAM_WORDS):
+        if any(w in fold_tr(a["title"]) for w in SPAM_WORDS):
             continue
         clean_article = {k: v for k, v in a.items() if k != "id"}
         clean_article["selection"] = "keyword"
@@ -233,6 +335,9 @@ def choose_with_jev(articles):
     return kept, result.get("model") or MODEL
 
 def main():
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    repo_root = os.path.dirname(script_dir) if os.path.basename(script_dir) == "scripts" else script_dir
+    load_dotenv(os.path.join(repo_root, ".env"))
     now = datetime.now(timezone.utc)
     candidates = fetch_candidates(now)
     if candidates:
@@ -256,8 +361,6 @@ def main():
         "refresh_interval_hours": 6,
         "articles": kept,
     }
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    repo_root = os.path.dirname(script_dir) if os.path.basename(script_dir) == "scripts" else script_dir
     target = os.path.join(repo_root, "news.json")
     with open(target, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
