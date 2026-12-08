@@ -32,12 +32,18 @@ class ScopeTests(unittest.TestCase):
     def test_china_and_usa_still_match(self):
         self.assertEqual(rn.turizmlog_scope("Çin'den gelen turistler arttı"), "global")
         self.assertEqual(rn.turizmlog_scope("Çinli turistler rekor kırdı"), "global")
+        self.assertEqual(rn.turizmlog_scope("Çinlilerin turizm harcamaları rekor kırdı"), "global")
+        self.assertEqual(rn.turizmlog_scope("Çinlilerden gelen talep arttı"), "global")
+        self.assertEqual(rn.turizmlog_scope("Çinlilere vize kolaylığı geldi"), "global")
+        self.assertEqual(rn.turizmlog_scope("Çinliye yönelik kampanya başladı"), "global")
         self.assertEqual(rn.turizmlog_scope("ABD'li ziyaretçiler Paris'e akın etti"), "global")
         self.assertEqual(rn.turizmlog_scope("ABD merkez bankası faiz kararı"), "global")
 
     def test_false_friends_stay_local(self):
         self.assertEqual(rn.turizmlog_scope("Abdullah otel yatırımı açıkladı"), "turkey")
         self.assertEqual(rn.turizmlog_scope("Çini atölyesi turizme açıldı"), "turkey")
+        self.assertEqual(rn.turizmlog_scope("Çinko fiyatı turizmi ilgilendirmiyor"), "turkey")
+        self.assertEqual(rn.turizmlog_scope("Çinili hamam restorasyonu bitti"), "turkey")
 
     def test_turkish_inflection_and_istanbul(self):
         self.assertEqual(rn.turizmlog_scope("Türklerin Avrupa tatiline ilgisi arttı"), "turkey")

@@ -45,10 +45,18 @@ WORLD_WORDS = ("dünya", "küresel", "avrupa", "abd", "amerika", "almanya", "ing
 TR_WORDS = ("türkiye", "türk", "antalya", "istanbul", "izmir", "bodrum", "muğla", "kapadokya", "ankara", "tursab",
             "türsab", "tüketim", "tga", "kültür ve turizm bakan")
 # Short names that are prefixes of unrelated words. "çin" must not match "için" or "çini";
-# "abd" must not match "Abdullah". Apostrophe suffixes ("ABD'li") and Çinli still match.
+# "abd" must not match "Abdullah". Apostrophe suffixes ("ABD'li", "Çin'den") still match,
+# as do Çinli and its case/plural forms (Çinlilerin, Çinlilerden, Çinliye).
+_CIN_INFLECTION = (
+    r"l[iı](?:"
+    r"ler(?:i|in|e|de|den|le)?"
+    r"|lar(?:ı|ın|a|da|dan|la)?"
+    r"|yi|ye|yı|ya|nin|nın|de|da|den|dan|yle|yla|si|sı"
+    r")?"
+)
 STRICT_END = {
     "abd": r"(?:['’]\w*)?(?!\w)",
-    "çin": r"(?:['’]\w*|li|lı|liler|lıler)?(?!\w)",
+    "çin": rf"(?:['’]\w*|{_CIN_INFLECTION})?(?!\w)",
 }
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 GOOGLE_HEADERS = {"User-Agent": "AkisNews/1.0 (public RSS reader)", "Accept": "application/rss+xml, application/xml, text/xml, */*"}
