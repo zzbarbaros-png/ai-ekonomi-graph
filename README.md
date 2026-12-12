@@ -10,6 +10,22 @@ Ekonomi, yapay zekâ ve turizm haberlerini Dünya/Türkiye kapsamıyla, tamamen 
 - TypeSafe API anahtarı yalnızca GitHub Actions’ın `TYPESAFE_API_KEY` repository secret’ında tutulmalıdır. Anahtarı HTML’e, JSON’a, commit’e veya bu README’ye koymayın.
 - Anahtar tanımlıysa ama TypeSafe yanıtı geçersizse iş akışı hata verir ve eski `news.json` yerinde kalır.
 - Aday haber bulunmadığında boş, zaman damgalı snapshot yazılır; TypeSafe’in çağrıldığı iddia edilmez.
+- Google News `429` veya geçici bir ağ hatası verirse aynı istek artan aralıklarla yeniden denenir. Denemeler de başarısız olursa betik hata ile çıkar ve eski `news.json` yerinde kalır.
+- turizmlog.com yavaşsa makale okuması 120 saniye ile sınırlıdır; o ana kadar okunan turizm haberleri diğer başlıklarla birlikte yazılır.
+
+## Yerelde çalıştırma
+
+Python 3.11 veya üzeri yeter. Üçüncü parti paket yoktur.
+
+```bash
+git clone https://github.com/zzbarbaros-png/ai-ekonomi-graph.git
+cd ai-ekonomi-graph
+python3 -m unittest test_refresh_news.py
+python3 refresh_news.py
+python3 -m http.server 8000
+```
+
+Tarayıcıda `http://127.0.0.1:8000` adresini açın. `refresh_news.py` son 7 günün adaylarını çekip `news.json` dosyasını yeniden yazar. İsteğe bağlı TypeSafe seçimi için `.env.example` dosyasını `.env` yapıp `TYPESAFE_API_KEY` değerini doldurun. Betik `.env` dosyasını okur ve hâlihazırda tanımlı bir ortam değişkeninin üzerine yazmaz. Anahtar yoksa anahtar sözcük filtresi kullanılır. `.env` commit edilmez.
 
 ## Yayına alma (ilk kez)
 
